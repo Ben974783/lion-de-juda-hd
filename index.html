@@ -3349,6 +3349,13 @@ const _dl=drawLvSel;drawLvSel=function(){const r=_dl.apply(this,arguments);if(S!
 /* ===== HD 2.0 (apercu 42) : Bar se deplace moins vite (3,5 -> 3,0), elle reste la plus rapide des quatre ===== */
 try{HEROES[3].sp=3.0}catch(e){}
 /* numero de version discret sous le badge HD 2.0 pour verifier que l'iPhone a bien la derniere version */
-(function(){const _d=drawTitle;drawTitle=function(){const r=_d.apply(this,arguments);if(S==='title'){x.save();x.font='600 6px Helvetica,Arial,sans-serif';x.textAlign='right';x.direction='ltr';x.fillStyle='rgba(255,255,255,.7)';x.fillText('v43',466,30);x.restore()}return r}})();
+(function(){const _d=drawTitle;drawTitle=function(){const r=_d.apply(this,arguments);if(S==='title'){x.save();x.font='600 6px Helvetica,Arial,sans-serif';x.textAlign='right';x.direction='ltr';x.fillStyle='rgba(255,255,255,.7)';x.fillText('v44',466,30);x.restore()}return r}})();
 </script>
+<script>(function(){try{if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)||window.top!==window)return;
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+var L=(navigator.language||'fr').slice(0,2),M={fr:'✓ Jeu téléchargé : jouable hors connexion',en:'✓ Game downloaded: playable offline',he:'✓ המשחק הורד: אפשר לשחק ללא חיבור'};
+function chk(){caches.keys().then(function(ks){var n=ks.filter(function(k){return /^lion-/.test(k)})[0];if(!n)return;return caches.open(n).then(function(c){return c.match('index.html').then(function(r){if(!r)return c.match('./')}).then(function(r){return r||c.match(location.pathname)})}).then(function(r){
+ var ok=!!r;try{ok=ok&&!localStorage.getItem('lion_off_ok')}catch(e){}if(!ok)return;try{localStorage.setItem('lion_off_ok','1')}catch(e){}
+ var d=document.createElement('div');d.textContent=M[L]||M.en;d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:rgba(20,90,40,.92);color:#fff;font:600 14px sans-serif;padding:8px 16px;border-radius:18px;pointer-events:none;transition:opacity .6s';document.body.appendChild(d);setTimeout(function(){d.style.opacity=0},4500);setTimeout(function(){d.remove()},5300)})})}
+navigator.serviceWorker.ready.then(function(){setTimeout(chk,2500)})}catch(e){}})();</script>
 </body></html>
