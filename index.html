@@ -1353,7 +1353,7 @@ let OYc=0; // V82 : decalage vertical du jeu (480x270) centre dans l'ecran 480x3
 function noSmooth(){try{x.imageSmoothingEnabled=false;x.webkitImageSmoothingEnabled=false;x.mozImageSmoothingEnabled=false;x.msImageSmoothingEnabled=false}catch(e){}}
 const TOUCHD=(()=>{try{return !matchMedia('(hover:hover) and (pointer:fine)').matches}catch(e){return false}})();
 function fitC(th){try{const dpr=window.devicePixelRatio||1;c.style.width='';c.style.imageRendering='';c.width=480*8;c.height=th*8;const cs=getComputedStyle(c),bw=(parseFloat(cs.borderLeftWidth)||0)*2,r=c.getBoundingClientRect(),avail=Math.max(0,r.width-bw)*dpr;
- if(TOUCHD){const S=Math.max(2,Math.min(RKcap,Math.ceil(avail/480-1e-6)));RKv=S;c.width=480*S;c.height=th*S;if(Math.abs(avail-480*S)>=1)c.style.imageRendering='auto'}
+ if(TOUCHD){const S=Math.max(2,Math.min(RKcap,Math.ceil(avail/480-1e-6)));RKv=S;c.width=480*S;c.height=th*S;if(Math.abs(avail-480*S)>=1)c.style.imageRendering='auto';if(th===270)c.style.width='min(100vw,'+(100*480/270).toFixed(3)+'vh)'}
  else{const S=Math.max(1,Math.min(RKcap,Math.floor(avail/480+1e-6)));let S2=S,cw=480*S/dpr+bw;if(S<2&&avail>=480*1.25){S2=2;cw=avail/dpr+bw}RKv=S2;c.width=480*S2;c.height=th*S2;c.style.width=cw+'px'}}catch(e){RKv=2;c.width=960;c.height=th*2}noSmooth()}
 function calcRK(){fitDirty=1;updLand()}
 try{window.addEventListener('resize',calcRK);window.addEventListener('orientationchange',calcRK);if(window.visualViewport)window.visualViewport.addEventListener('resize',calcRK)}catch(e){}
@@ -3349,7 +3349,7 @@ const _dl=drawLvSel;drawLvSel=function(){const r=_dl.apply(this,arguments);if(S!
 /* ===== HD 2.0 (apercu 42) : Bar se deplace moins vite (3,5 -> 3,0), elle reste la plus rapide des quatre ===== */
 try{HEROES[3].sp=3.0}catch(e){}
 /* numero de version discret sous le badge HD 2.0 pour verifier que l'iPhone a bien la derniere version */
-(function(){const _d=drawTitle;drawTitle=function(){const r=_d.apply(this,arguments);if(S==='title'){x.save();x.font='600 6px Helvetica,Arial,sans-serif';x.textAlign='right';x.direction='ltr';x.fillStyle='rgba(255,255,255,.7)';x.fillText('v44',466,30);x.restore()}return r}})();
+(function(){const _d=drawTitle;drawTitle=function(){const r=_d.apply(this,arguments);if(S==='title'){x.save();x.font='600 6px Helvetica,Arial,sans-serif';x.textAlign='right';x.direction='ltr';x.fillStyle='rgba(255,255,255,.7)';x.fillText('v46',466,30);x.restore()}return r}})();
 </script>
 <script>(function(){try{if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol)||window.top!==window)return;
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
