@@ -3358,4 +3358,9 @@ function chk(){caches.keys().then(function(ks){var n=ks.filter(function(k){retur
  var ok=!!r;try{ok=ok&&!localStorage.getItem('lion_off_ok')}catch(e){}if(!ok)return;try{localStorage.setItem('lion_off_ok','1')}catch(e){}
  var d=document.createElement('div');d.textContent=M[L]||M.en;d.style.cssText='position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:99999;background:rgba(20,90,40,.92);color:#fff;font:600 14px sans-serif;padding:8px 16px;border-radius:18px;pointer-events:none;transition:opacity .6s';document.body.appendChild(d);setTimeout(function(){d.style.opacity=0},4500);setTimeout(function(){d.remove()},5300)})})}
 navigator.serviceWorker.ready.then(function(){setTimeout(chk,2500)})}catch(e){}})();</script>
+<script>/* Coupe la musique quand le jeu passe en arrière-plan (autre app ouverte, écran verrouillé), la relance au retour */
+(function(){var was=[];function ctxs(){var l=[];try{if(typeof ac!=='undefined'&&ac)l.push(ac)}catch(e){}try{if(typeof AC!=='undefined'&&AC)l.push(AC)}catch(e){}return l}
+function off(){was=[];ctxs().forEach(function(c){try{if(c.state==='running'){was.push(c);c.suspend()}}catch(e){}});document.querySelectorAll('audio,video').forEach(function(m){try{if(!m.paused){m.dataset.bgp='1';m.pause()}}catch(e){}})}
+function on(){was.forEach(function(c){try{c.resume()}catch(e){}});was=[];document.querySelectorAll('audio[data-bgp],video[data-bgp]').forEach(function(m){try{delete m.dataset.bgp;m.play().catch(function(){})}catch(e){}})}
+document.addEventListener('visibilitychange',function(){document.hidden?off():on()});addEventListener('pagehide',off);addEventListener('freeze',off);addEventListener('pageshow',function(){if(!document.hidden)on()});})();</script>
 </body></html>
